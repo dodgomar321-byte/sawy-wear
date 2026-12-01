@@ -1,0 +1,18 @@
+{
+  "name": "sawy-wear",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.5.2",
+    "@supabase/supabase-js": "2.80.0",
+    "framer-motion": "12.4.7",
+    "next": "15.5.29",
+    "nodemailer": "^6.9.16",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  }
+}
