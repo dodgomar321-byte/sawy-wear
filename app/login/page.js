@@ -2,6 +2,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { sb, toEmail, isPhone } from "@/lib/supabase-browser";
+import { BRAND } from "@/lib/config";
 function Form() {
   const router = useRouter();
   const next = useSearchParams().get("next") || "/";
@@ -35,6 +36,9 @@ function Form() {
         {err && <p className="err">{err}</p>}
         <button className="btn" disabled={busy}>{busy ? "..." : mode === "login" ? "Login" : "Sign up"}</button>
       </form>
+      {mode === "login" && (
+        <p className="mut"><a className="lnk" target="_blank" rel="noreferrer" href={`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(`Hi, I forgot my password. My account: ${f.id || "(email or phone)"}`)}`}>Forgot password?</a> Message us on WhatsApp and we will reset it for you.</p>
+      )}
       <p className="mut">
         {mode === "login" ? "New here? " : "Have an account? "}
         <a href="#" onClick={(e) => { e.preventDefault(); setMode(mode === "login" ? "signup" : "login"); setErr(""); }} className="lnk">{mode === "login" ? "Create account" : "Login"}</a>

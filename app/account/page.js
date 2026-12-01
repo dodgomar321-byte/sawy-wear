@@ -7,6 +7,13 @@ import { money } from "@/lib/supabase";
 export default function Account() {
   const router = useRouter();
   const [user, setUser] = useState(null), [prof, setProf] = useState(null), [orders, setOrders] = useState(null);
+  const [pw, setPw] = useState(""), [pmsg, setPmsg] = useState("");
+  async function changePw(e) {
+    e.preventDefault();
+    if (pw.length < 6) return setPmsg("Password must be at least 6 characters.");
+    const { error } = await sb.auth.updateUser({ password: pw });
+    setPmsg(error ? "Could not change the password. Log in again and retry." : "Password changed."); setPw("");
+  }
   useEffect(() => {
     sb.auth.getSession().then(async ({ data }) => {
       if (!data.session) return router.replace("/login?next=/account");
@@ -25,6 +32,8 @@ export default function Account() {
     <section className="sec narrow fade">
       <h2>My account</h2>
       <div className="acc-card"><b>{prof?.full_name || "Welcome"}</b><br /><span className="mut">{id}</span></div>
+      <h3>Change password</h3>
+      <form onSubmit={changePw} className="form"><input type="password" placeholder="New password (min 6 characters)" value={pw} onChange={(e) => setPw(e.target.value)} /><button className="btn sm">Change password</button>{pmsg && <p className="mut">{pmsg}</p>}</form>
       <h3>My orders</h3>
       {!orders ? <p className="mut">Loading...</p> : orders.length === 0 ? <p className="mut">No orders yet. <Link href="/collection" className="lnk">Start shopping</Link></p> : orders.map((o) => (
         <div className="acc-card" key={o.id}>

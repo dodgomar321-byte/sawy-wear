@@ -196,4 +196,3 @@ a.red{color:#e5484d!important}
 .pop-x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;cursor:pointer;color:#151515}
 .pop-no{background:none;border:0;color:#65706e;text-decoration:underline;cursor:pointer;font:inherit}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.hero.photo h1{font-size:clamp(36px,5vw,76px);max-width:620px}

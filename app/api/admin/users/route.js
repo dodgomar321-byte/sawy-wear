@@ -17,7 +17,15 @@ export async function GET(req) {
 export async function PUT(req) {
   const me = await requireAdmin(req);
   if (!me) return deny();
-  const { id, is_admin } = await req.json();
+  const { id, is_admin, new_password } = await req.json();
+  if (typeof new_password === "string") { // admin sets a temporary password for a customer who forgot theirs
+    if (new_password.length < 6) return Response.json({ error: "Password must be at least 6 characters" }, { status: 400 });
+    const { data: t } = await admin.from("profiles").select("is_admin").eq("id", id).maybeSingle();
+    if (t?.is_admin && id !== me.id) return Response.json({ error: "You can't reset another admin's password here" }, { status: 400 });
+    const { error: e2 } = await admin.auth.admin.updateUserById(id, { password: new_password });
+    if (e2) return Response.json({ error: e2.message }, { status: 400 });
+    return Response.json({ ok: true });
+  }
   if (id === me.id) return Response.json({ error: "You can't change your own admin status" }, { status: 400 });
   const { error } = await admin.from("profiles").upsert({ id, is_admin: !!is_admin });
   if (error) return Response.json({ error: error.message }, { status: 400 });
